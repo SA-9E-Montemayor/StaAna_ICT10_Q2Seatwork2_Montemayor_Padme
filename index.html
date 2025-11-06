@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>student grade calc</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- pyscript -->
+<link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+<script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+
+<style>
+/* Chiikawa and Hachiware */
+body{
+    background-image: url('https://media1.tenor.com/m/MeNT_bZOA1oAAAAd/%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F-%E3%83%80%E3%83%B3%E3%82%B9.gif');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    font-family: poppins, sans-serif;
+    color:#5a2a4c;
+}
+
+/* container */
+.container{
+    background: rgba(255, 255, 255, 0.3);  
+    margin-top:40px;
+    border-radius:20px;
+    box-shadow:0 0 20px rgba(255, 182, 193, 0.6);
+    padding:25px;
+    max-width:650px;
+    border: 1px solid rgba(255,255,255,0.4);
+}
+
+h1{
+    text-align:center;
+    color:#ff6fb3;
+    font-weight:800;
+    text-shadow:1px 1px 2px #ffb6d9;
+}
+h2{
+    text-align:center;
+    color:#ff90c2;
+    font-size:1.1rem;
+    margin-top:10px;
+}
+
+.input-group-text{
+    background-color:#ff6fb3;
+    color:white;
+    border:none;
+    font-weight:bold;
+}
+
+.form-control{
+    border:2px solid #ffb6d9;
+    background-color: rgba(255,255,255,0.8);
+}
+
+.grades-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr; /* fr = for real 🤑 */
+    gap:12px;
+}
+
+.btn-meow{
+    background:#ff6fb3;
+    border:none;
+    color:white;
+    font-weight:bold;
+    border-radius:15px;
+    margin-top:20px;
+    width:100%;
+    padding:10px;
+}
+.btn-meow:hover{
+    background:#ff90c2;
+    transform:scale(1.05);
+}
+
+#student_info{
+    background:rgba(255, 182, 217, 0.7);
+    padding:10px;
+    border-left:5px solid #ff6fb3;
+    margin-top:15px;
+    text-align:center;
+    border-radius:10px;
+}
+#summary{
+    background:rgba(255,255,255,0.7);
+    margin-top:10px;
+    border:1px solid #ff90c2;
+    border-radius:10px;
+    padding:10px;
+    font-family:monospace;
+}
+#output{
+    background:rgba(255, 144, 194, 0.8);
+    color:white;
+    font-weight:700;
+    font-size:1.3rem;
+    border-radius:10px;
+    text-align:center;
+    margin-top:15px;
+    padding:10px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+    <h1> Student Grade Calculator </h1>
+
+    <div class="mb-3">
+        <div class="input-group mb-2">
+            <span class="input-group-text">First Name</span>
+            <input type="text" id="first_name" class="form-control" placeholder="Enter first name">
+        </div>
+        <div class="input-group">
+            <span class="input-group-text">Last Name</span>
+            <input type="text" id="last_name" class="form-control" placeholder="Enter last name">
+        </div>
+    </div>
+
+    <h2>🌸 Input your grades 🌸</h2>
+
+    <div class="grades-grid">
+        <div class="input-group">
+            <span class="input-group-text">Science</span>
+            <input id="science" type="text" class="form-control" placeholder="Grade">
+        </div>
+        <div class="input-group">
+            <span class="input-group-text">Math</span>
+            <input id="math" type="text" class="form-control" placeholder="Grade">
+        </div>
+        <div class="input-group">
+            <span class="input-group-text">English</span>
+            <input id="english" type="text" class="form-control" placeholder="Grade">
+        </div>
+        <div class="input-group">
+            <span class="input-group-text">Filipino</span>
+            <input id="filipino" type="text" class="form-control" placeholder="Grade">
+        </div>
+        <div class="input-group">
+            <span class="input-group-text">ICT</span>
+            <input id="ict" type="text" class="form-control" placeholder="Grade">
+        </div>
+        <div class="input-group">
+            <span class="input-group-text">PE</span>
+            <input id="pe" type="text" class="form-control" placeholder="Grade">
+        </div>
+    </div>
+
+    <button class="btn-meow" py-click="general_weighted_average">✨ Calculate ✨</button>
+
+    <div id="student_info"></div>
+    <pre id="summary"></pre>
+    <div id="output"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script type="py" src="main.py"></script>
+</body>
+</html>
